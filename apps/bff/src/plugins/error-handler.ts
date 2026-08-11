@@ -1,7 +1,7 @@
-import type { FastifyInstance } from "fastify";
+import type { FastifyError, FastifyInstance } from "fastify";
 
 export async function errorHandlerPlugin(app: FastifyInstance) {
-  app.setErrorHandler((error, request, reply) => {
+  app.setErrorHandler((error: FastifyError, request, reply) => {
     request.log.error({ err: error, url: request.url }, "Unhandled request error");
 
     const statusCode = error.statusCode ?? 500;
