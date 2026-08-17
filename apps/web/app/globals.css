@@ -1,0 +1,29 @@
+/*
+ * Global design tokens, shared by every page and by packages/ui.
+ * Breakpoint constants (CSS custom properties cannot be read inside
+ * @media conditions, so these are the fixed values every stylesheet
+ * in the app reuses): sm = 480px, md = 768px.
+ */
+
+:root {
+  --color-bg: #f7f9fb;
+  --color-surface: #ffffff;
+  --color-ink: #0b1f3a;
+  --color-muted: #5b6b7d;
+  --color-line: #d7dee5;
+  --color-accent: #0f8b8d;
+  --color-accent-warm: #d97706;
+  --color-error: #b91c1c;
+
+  --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}

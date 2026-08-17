@@ -1,16 +1,10 @@
-export interface CoreUser {
-  id: string;
-  name: string;
-  email: string;
-}
+import type { FromSchema } from "json-schema-to-ts";
+import type {
+  coreUserSchema,
+  fiscalStatusSchema,
+  userProfileResponseSchema,
+} from "../schemas/user-profile.schema.js";
 
-export interface FiscalStatus {
-  taxId: string;
-  status: "compliant" | "pending_review" | "action_required";
-  lastFiledYear: number;
-}
-
-export interface UserProfileResponse {
-  user: CoreUser;
-  fiscalStatus: FiscalStatus;
-}
+export type CoreUser = FromSchema<typeof coreUserSchema>;
+export type FiscalStatus = FromSchema<typeof fiscalStatusSchema>;
+export type UserProfileResponse = FromSchema<typeof userProfileResponseSchema>;

@@ -1,6 +1,9 @@
+import type { JsonSchemaToTsProvider } from "@fastify/type-provider-json-schema-to-ts";
 import type { FastifyInstance } from "fastify";
 import { InMemoryCoreUserRepository } from "../repositories/core-user.repository.js";
 import { InMemoryTaxStatusRepository } from "../repositories/tax-status.repository.js";
+import { errorResponseSchema } from "../schemas/error.schema.js";
+import { userProfileResponseSchema } from "../schemas/user-profile.schema.js";
 import { UserProfileService } from "../services/user-profile.service.js";
 
 const userProfileService = new UserProfileService(
@@ -9,19 +12,25 @@ const userProfileService = new UserProfileService(
 );
 
 export async function userProfileRoute(app: FastifyInstance) {
-  app.get("/api/user-profile", async (request, reply) => {
-    const authorization = request.headers.authorization;
+  const typedApp = app.withTypeProvider<JsonSchemaToTsProvider>();
 
-    if (!authorization) {
-      return reply.status(401).send({
-        error: "Unauthorized",
-        message: "Missing Authorization header",
-      });
-    }
+  typedApp.get(
+    "/api/user-profile",
+    { schema: { response: { 200: userProfileResponseSchema, 401: errorResponseSchema } } },
+    async (request, reply) => {
+      const authorization = request.headers.authorization;
 
-    const token = authorization.replace(/^Bearer\s+/i, "");
-    const profile = await userProfileService.getProfile(token);
+      if (!authorization) {
+        return reply.status(401).send({
+          error: "Unauthorized",
+          message: "Missing Authorization header",
+        });
+      }
 
-    return reply.send(profile);
-  });
+      const token = authorization.replace(/^Bearer\s+/i, "");
+      const profile = await userProfileService.getProfile(token);
+
+      return reply.send(profile);
+    },
+  );
 }

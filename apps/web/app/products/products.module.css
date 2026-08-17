@@ -1,0 +1,139 @@
+/*
+ * Ficha técnica: datasheet-inspired theme for the product catalog.
+ * Uses the shared design tokens from app/globals.css.
+ */
+
+.page {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: var(--space-8);
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-2);
+}
+
+.heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 2.25rem;
+  }
+}
+
+.sectionHead {
+  margin-bottom: var(--space-4);
+}
+
+.tableWrap {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.headerRow {
+  background: var(--color-bg);
+}
+
+.headerCell {
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.indexHeaderCell {
+  width: 2.5rem;
+}
+
+.indexCell {
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.bodyCell {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.priceBadge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyState {
+  padding: var(--space-6);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.formCard {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-6);
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 480px) {
+  .formFields {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+}
+
+.formError {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin: 0 0 var(--space-4);
+}
